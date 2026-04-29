@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris (Hand Control Prototype)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Intro flow -->
+    <div id="intro" class="gate">
+      <div class="gateCard">
+        <div class="gateTop">
+          <div id="introTitle" class="gateTitle">Rules & controls</div>
+          <div class="lang">
+            <button id="langBtn" class="iconBtn" type="button" aria-label="Language">
+              🌐
+            </button>
+            <div id="langMenu" class="langMenu hidden" role="menu" aria-label="Select language">
+              <button class="langItem" type="button" data-lang="en" role="menuitem">English</button>
+              <button class="langItem" type="button" data-lang="uk" role="menuitem">Українська</button>
+              <button class="langItem" type="button" data-lang="de" role="menuitem">Deutsch</button>
+            </div>
+          </div>
+        </div>
+        <div class="gateText">
+          <p id="introGoal"><b>Goal</b>: place blocks on the board. Fill complete rows or columns — they clear and you score points.</p>
+          <p id="introHow"><b>How to play</b>:</p>
+          <ul>
+            <li id="introLi1">Move your palm over a piece in the tray — it will “grab”.</li>
+            <li id="introLi2">Move your palm to drag the piece.</li>
+            <li id="introLi3">Clench then release your fist to place (if it fits).</li>
+            <li id="introLi4">No camera: use the mouse. Hold LMB = “fist”.</li>
+          </ul>
+        </div>
+        <button id="nextBtn" class="btn gateBtn">NEXT</button>
+      </div>
+    </div>
+
+    <div id="ready" class="gate hidden" aria-live="polite">
+      <div class="gateCard">
+        <div id="readyTitle" class="gateTitle">Have a great game!</div>
+        <div class="gateText">
+          <p id="readyText">Press <b>PLAY</b> to open the game.</p>
+        </div>
+        <button id="playBtn" class="btn gateBtn">PLAY</button>
+      </div>
+    </div>
+
+    <div id="gameApp" class="app hidden">
+      <header class="topbar">
+        <div class="stats">
+          <div class="stat"><span id="scoreLabel" class="label">Score</span><span id="score" class="value">0</span></div>
+          <div class="stat"><span id="clenchesLabel" class="label">Clenches</span><span id="clenches" class="value">0</span></div>
+          <div class="stat"><span id="timerLabel" class="label">Time</span><span id="timer" class="value">0:00</span></div>
+          <button id="rulesBtn" class="btn">Rules</button>
+          <button id="startBtn" class="btn">Enable camera</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="playfield">
+          <video
+            id="video"
+            playsinline
+            webkit-playsinline
+            muted
+            autoplay
+            disableremoteplayback
+            disablepictureinpicture
+            controlslist="nodownload noremoteplayback noplaybackrate"
+          ></video>
+          <canvas id="game" width="720" height="920"></canvas>
+          <div id="gameOver" class="overlay hidden" aria-live="polite">
+            <div class="overlayCard">
+              <div id="gameOverTitle" class="overlayTitle">Game Over</div>
+              <div class="overlayRows">
+                <div class="row"><span id="bestScoreLabel" class="k">High score</span><span id="bestScore">0</span></div>
+                <div class="row"><span id="finalScoreLabel" class="k">Score</span><span id="finalScore">0</span></div>
+                <div class="row"><span id="finalClenchesLabel" class="k">Clenches</span><span id="finalClenches">0</span></div>
+                <div class="row"><span id="finalTimeLabel" class="k">Time</span><span id="finalTime">0:00</span></div>
+              </div>
+              <button id="historyBtn" class="btn overlayBtn ghost">History</button>
+              <button id="restartBtn" class="btn overlayBtn">Restart</button>
+            </div>
+          </div>
+
+          <div id="history" class="overlay hidden" aria-live="polite">
+            <div class="overlayCard">
+              <div id="historyTitle" class="overlayTitle">History</div>
+              <div id="historyList" class="historyList" role="list"></div>
+              <button id="historyCloseBtn" class="btn overlayBtn">Close</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MediaPipe Hands (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.min.js"></script>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
